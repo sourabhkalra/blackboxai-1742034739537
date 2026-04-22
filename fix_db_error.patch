@@ -1,0 +1,11 @@
+--- app/ai_core.py
++++ app/ai_core.py
+@@ -37,6 +37,8 @@
+
+ def search_memory(query, n_results=3):
+     """Searches the local database for relevant documents."""
++    if collection.count() == 0:
++        return []
+     results = collection.query(
+         query_texts=[query],
+         n_results=n_results

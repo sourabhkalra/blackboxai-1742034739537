@@ -1,0 +1,23 @@
+--- app/main.py
++++ app/main.py
+@@ -53,7 +53,7 @@
+                 with st.spinner(f"Extracting text from {uploaded_file.name}..."):
+                     extracted_text = process_file(tmp_file_path)
+
+-                    if "Error" not in extracted_text and extracted_text.strip():
++                    if not extracted_text.startswith("Error") and extracted_text.strip():
+                         # Save to Chroma DB
+                         add_to_memory(extracted_text, metadata={"filename": uploaded_file.name})
+                         st.success(f"Successfully processed and remembered: {uploaded_file.name}")
+--- app/generators.py
++++ app/generators.py
+@@ -39,7 +39,8 @@
+     readme_content = query_llm(readme_prompt)
+
+     # Define GitHub folder structure
+-    github_path = os.path.join(get_desktop_path(), "Ready_For_GitHub", project_name)
++    safe_project_name = "".join([c if c.isalnum() else "_" for c in project_name])
++    github_path = os.path.join(get_desktop_path(), "Ready_For_GitHub", safe_project_name)
+     os.makedirs(github_path, exist_ok=True)
+
+     # Save README

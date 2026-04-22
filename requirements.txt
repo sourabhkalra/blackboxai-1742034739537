@@ -1,0 +1,11 @@
+streamlit==1.32.0
+langchain==0.1.13
+langchain-community==0.0.29
+chromadb==0.4.24
+PyMuPDF==1.24.0 # For PDF reading
+python-pptx==0.6.23 # For PPTX reading
+pytesseract==0.3.10 # For basic OCR
+Pillow==10.2.0 # Image processing
+openai==1.14.2 # Required for LangChain's generic OpenAI client to talk to LM Studio
+httpx<0.28.0
+posthog<3.0.0
